@@ -20,8 +20,8 @@
   <canvas id="cv" width="1080" height="1920"></canvas>
   <div id="start">
     <div><img src="../assets/Sa.png" style="width:64px;height:64px"><img src="../assets/Re.png" style="width:64px;height:64px"><img src="../assets/Ga.png" style="width:64px;height:64px"><img src="../assets/Ma.png" style="width:64px;height:64px"><img src="../assets/Pa.png" style="width:64px;height:64px"><img src="../assets/Dha.png" style="width:64px;height:64px"><img src="../assets/Ni.png" style="width:64px;height:64px"></div>
-    <h1>Pinch for a Flower 🌸</h1>
-    <p>Touch your <b>thumb</b> to a finger to sing a swara.<br>Every swara blooms its own flower 🌱<br>
+    <h1>Pinch for a Flower <img src="../assets/Sa.png" style="width:44px;vertical-align:middle"></h1>
+    <p>Touch your <b>thumb</b> to a finger to sing a swara.<br>Every swara blooms its own flower<br>
        <b>Left hand:</b> index ga · middle Re · ring Sa · pinky ni<br>
        <b>Right hand:</b> index Ma · middle Pa · ring Dha · pinky ni·<br>
        Soft fist: low Pa (left) · low dha (right)</p>
@@ -142,9 +142,9 @@ function draw(res){
   }
   // header
   ctx.textAlign = 'center'; ctx.fillStyle = '#e1d7e1'; ctx.font = '28px -apple-system,sans-serif'; ctx.fillText('SWARA PINCH GARDEN · @rudrasree.music', W/2, 100);
-  ctx.fillStyle = '#ffecd6'; ctx.font = '800 64px -apple-system,sans-serif'; ctx.fillText('PINCH FOR A FLOWER 🌸', W/2, 178);
+  ctx.fillStyle = '#ffecd6'; ctx.font = '800 64px -apple-system,sans-serif'; ctx.fillText('PINCH FOR A FLOWER', W/2, 178);
   { const tot = KEYS.reduce((q, k) => q + count[k], 0); if (tot < 6) { ctx.globalAlpha = (0.65 + 0.35*Math.sin(now/300)) * (1 - tot/6);
-    ctx.fillStyle = '#fff'; ctx.font = '600 34px -apple-system,sans-serif'; ctx.fillText('👌 touch your thumb to any finger ✨', W/2, 340); ctx.globalAlpha = 1; } }
+    ctx.fillStyle = '#fff'; ctx.font = '600 34px -apple-system,sans-serif'; ctx.fillText('touch your thumb to any finger', W/2, 340); ctx.globalAlpha = 1; } }
   // flower index
   const cw = 126, x0 = W/2 - cw*KEYS.length/2, fy = 222;
   KEYS.forEach((k, i) => {
