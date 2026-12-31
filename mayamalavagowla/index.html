@@ -19,11 +19,11 @@
 <div id="app">
   <canvas id="cv" width="1080" height="1920"></canvas>
   <div id="start">
-    <div style="font-size:54px">🌸🌹🌻🌷🪷🪻🌺</div>
+    <div><img src="../assets/Sa.png" style="width:64px;height:64px"><img src="../assets/Re.png" style="width:64px;height:64px"><img src="../assets/Ga.png" style="width:64px;height:64px"><img src="../assets/Ma.png" style="width:64px;height:64px"><img src="../assets/Pa.png" style="width:64px;height:64px"><img src="../assets/Dha.png" style="width:64px;height:64px"><img src="../assets/Ni.png" style="width:64px;height:64px"><img src="../assets/Sa2.png" style="width:64px;height:64px"></div>
     <h1>Mayamalavagowla 🌸</h1>
     <p>Touch your <b>thumb</b> to a finger to play the raga.<br>Every swara blooms its own flower 🌱<br>
-       <b>Left hand:</b> index Sa · middle Ri · ring Ga · pinky Ma<br>
-       <b>Right hand:</b> index Pa · middle Dha · ring Ni · pinky high Sa</p>
+       <b>Right hand:</b> pinky Sa · ring Re · middle Ga · index Ma<br>
+       <b>Left hand:</b> index Pa · middle Dha · ring Ni · pinky high Sa'</p>
     <button id="go">▶ Start camera</button>
     <p style="font-size:12px">Your camera stays on your device — nothing is uploaded or recorded.</p>
     <div id="msg"></div>
@@ -43,12 +43,12 @@ fit(); addEventListener('resize', fit);
 // swara -> semitone from Sa, flower, pastel colour
 // Mayamalavagowla: Sa Ri1 Ga3 Ma1 Pa Dha1 Ni3 Sa'
 const SW = {
-  Sa:{s:0, e:'🌸', c:'#FFA8C0'}, Ri:{s:1, e:'🌹', c:'#FFBE96'}, Ga:{s:4, e:'🌻', c:'#FFE28C'}, Ma:{s:5, e:'🌷', c:'#AAE8B4'},
+  Sa:{s:0, e:'🌸', c:'#FFA8C0'}, Re:{s:1, e:'🌹', c:'#FFBE96'}, Ga:{s:4, e:'🌻', c:'#FFE28C'}, Ma:{s:5, e:'🌷', c:'#AAE8B4'},
   Pa:{s:7, e:'🪷', c:'#96E0E4'}, Dha:{s:8, e:'🪻', c:'#A5C4FF'}, Ni:{s:11, e:'🌺', c:'#CEB6FF'}, "Sa'":{s:12, e:'💮', c:'#FFD0E0'},
 };
-const KEYS = ['Sa','Ri','Ga','Ma','Pa','Dha','Ni',"Sa'"];
+const KEYS = ['Sa','Re','Ga','Ma','Pa','Dha','Ni',"Sa'"];
 // what each finger plays (user's view: "Left" = the hand on the left of the mirrored screen)
-const MAP = {L:{8:'Sa',12:'Ri',16:'Ga',20:'Ma'}, R:{8:'Pa',12:'Dha',16:'Ni',20:"Sa'"}};
+const MAP = {R:{20:'Sa',16:'Re',12:'Ga',8:'Ma'}, L:{8:'Pa',12:'Dha',16:'Ni',20:"Sa'"}};
 const MAP_HI = {R:{20:true}};   // right pinky = upper ni
 const count = Object.fromEntries(KEYS.map(k => [k, 0]));
 let active = null, activeT = 0;
@@ -70,8 +70,11 @@ const flowers = [], butterflies = [], pops = []; let tipXY = null;
 const sprite = {};
 function mkSprite(ch, px){ const c = document.createElement('canvas'); c.width = c.height = px*1.3; const x = c.getContext('2d');
   x.font = `${px}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, c.width/2, c.height/2); return c; }
-for (const k of KEYS) sprite[k] = mkSprite(SW[k].e, 120);
-const leaf = mkSprite('🌿', 90), bfly = mkSprite('🦋', 90);
+// aesthetic pastel 3D flowers (Microsoft Fluent Emoji, MIT licence), tinted to each swara colour
+const FILE = {'Sa': 'Sa', 'Re': 'Re', 'ga': 'Ga', 'Ga': 'Ga', 'Ma': 'Ma', 'Pa': 'Pa', 'dha': 'Dha', 'Dha': 'Dha', 'ni': 'Ni', 'Ni': 'Ni', "Sa'": 'Sa2'};
+const img = n => { const i = new Image(); i.src = '../assets/' + n + '.png'; return i; };
+for (const k of KEYS) sprite[k] = img(FILE[k] || k);
+const leaf = img('leaf'), bfly = img('butterfly');
 function bloom(k){
   const x = 70 + Math.random()*(W - 140), y = GTOP + 120 + Math.random()*(GROUND - GTOP - 200);
   flowers.push({k, x, y, t: performance.now(), r: 52 + Math.random()*26, rot: (Math.random() - 0.5)*0.5});
